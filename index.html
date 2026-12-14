@@ -384,7 +384,7 @@ function renderFavoritos(){
   $("favVazio").style.display=favoritos.length?"none":"block";
   favoritos.forEach((nome,i)=>{
     const li=document.createElement("li");
-    li.innerHTML='<span class="txt"></span><span><button class="copiar" title="Copiar">📋</button> <button class="remover" title="Remover">✕</button></span>';
+    li.innerHTML='<span class="txt"></span><span><button class="copiar" title="Copiar" aria-label="Copiar favorito">📋</button> <button class="remover" title="Remover" aria-label="Remover favorito">✕</button></span>';
     li.querySelector(".txt").textContent=nome;
     li.querySelector(".copiar").addEventListener("click",()=>copiarTexto(nome));
     li.querySelector(".remover").addEventListener("click",()=>{favoritos.splice(i,1);salvar();renderFavoritos();renderLeva();});
